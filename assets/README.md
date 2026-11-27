@@ -16,9 +16,11 @@ Every graphic is a real 2D fluid simulation: a dark wind tunnel or tank with lum
 - `hero.avif`: white smoke-wire streaklines, like a wind-tunnel photograph, run into the letters of my name and roll up into a turbulent wake. `HERO_STYLE` in `generate.py` switches to a single cold-blue smoke (`ice`).
 - `projects/ankilatro.avif`: real Balatro cards (Jimbo, the ace of hearts, the king of spades) and chips shed vortex streets in Balatro's mult red and chips blue, under CRT scanlines. The card art comes from your own copy of the game and is not committed: extract `Balatro.exe` (it's a zip) and point `BALATRO_SRC` at the folder, which defaults to `~/Desktop/Balatro SRC/Balatro`.
 - `projects/cloze.avif`: a "sentence" of word blocks with one cloze blank. The flow squeezes through the gaps and comes out reworded.
-- `projects/howse.avif`: HowseHowld's own logo house (`src/howsehowld-logo.svg`) and the four driveway cars from its OG card, in its brand colors, stand in cream and gold smoke.
+- `projects/howse.avif`: HowseHowld's own logo house (`src/howsehowld-logo.svg`) stands in cream and gold smoke and sheds a wake of vortices.
 - `projects/scanair.avif`: a drone flies a terrain-following survey path. Its rotor downwash hits the ground and kicks up dust, and a camera footprint flashes at each waypoint.
 - `activity.webp` (CI): each week of the contribution calendar is a heater on the floor of a convection tank, hotter for busier weeks. The day-by-day calendar sits underneath.
+
+- `buttons/email.svg`, `buttons/linkedin.svg`: contact buttons with smoke streaklines drifting through them (CSS keyframes) and outlined Space Grotesk labels, from `buttons.py`.
 
 ## Regenerate
 
@@ -28,6 +30,7 @@ From the repository root:
 python -m pip install -r assets/requirements.txt
 python assets/generate.py                  # everything, desktop + mobile (~10 min)
 python assets/generate.py hero --preview   # quick PNG frames of one graphic
+python assets/buttons.py                   # the contact buttons
 ```
 
 Commit the AVIFs and stills alongside the scripts. To change the hero's tagline and fields, edit `TAGLINE` and `FIELDS` at the top of `generate.py`.

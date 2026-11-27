@@ -117,8 +117,6 @@ def build(cal, mobile=False):
     for x0, x1, heat in pads:
         c = tuple(int(v * 255) for v in ramp(HEAT, 0.25 + 0.75 * heat)) if heat else (44, 50, 62)
         d.rounded_rectangle([x0, floor - 2, x1, floor + 4], 2, fill=c + (255,))
-    d.text((margin - 10 if not mobile else 10, 10), 'Convection tank  ·  one heater per week', font=MONO(12, 500),
-           fill=(200, 208, 222, 150))
 
     # the calendar under the tank, then the data bar
     CH = 7 * cell + 6 * gap + 2 * 14 + 18

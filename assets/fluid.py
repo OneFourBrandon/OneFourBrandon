@@ -10,7 +10,7 @@ Render: dark schlieren-style vorticity shading with luminous dye on top,
 
 Everything is deterministic: same inputs, same bytes.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 

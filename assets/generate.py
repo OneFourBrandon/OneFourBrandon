@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from fluid import (BAR_LABEL, BAR_RULE, BAR_VALUE, DISPLAY, MONO, Scene, compose, disc, hex_rgb, polygon_mask,
+from fluid import (BAR_LABEL, BAR_RULE, BAR_VALUE, DISPLAY, MONO, Scene, compose, hex_rgb, polygon_mask,
                    save_animation, simulate, soft_disc, text_mask)
 
 HERE = Path(__file__).resolve().parent
@@ -29,7 +29,7 @@ PROJECTS = [('Ankilatro', 'ankilatro'), ('Cloze Rephraser', 'cloze'), ('HowseHow
 
 # Hero data bar. Edit these to taste, then regenerate.
 TAGLINE = 'Computer Science co-op, University of Guelph'
-FIELDS = [('building', 'ScanAir'), ('co-op', 'U of G IT help desk'), ('from', 'North Bay, Ontario')]
+FIELDS = [('building', 'ScanAir')]
 CONTACT = ['bbarke04@uoguelph.ca', 'linkedin.com/in/brandon-barker-108b61302']
 
 
@@ -48,15 +48,6 @@ def rake(W, H, n, colors, x0=0, x1=6, thick=5, y_lo=0.0, y_hi=1.0, pattern=None)
         ch = pattern[j % len(pattern)] if pattern else j % colors
         out.append((m, ch, 1.0))
     return out
-
-
-def reynolds(u, length_px, scale, nu):
-    return u * (length_px / scale) / nu
-
-
-def caption(img, text, xy, size=13):
-    d = ImageDraw.Draw(img)
-    d.text(xy, text, font=MONO(size, 500), fill=(200, 208, 222, 150))
 
 
 def field_columns(d, fields, x_right, y, col_w, label_size=13, value_size=18, align_right=True, colors=None):
@@ -101,12 +92,12 @@ def hero(mobile=False, style=None):
     if mobile:
         W, H, BH, S = 640, 380, 170, 2
         f = DISPLAY(118, 700)
-        lines = [('Brandon', (W * 0.58, H * 0.33)), ('Barker', (W * 0.58, H * 0.68))]
+        lines = [('Brandon', (W * 0.5, H * 0.33)), ('Barker', (W * 0.5, H * 0.68))]
         n = st['n'][1]
     else:
         W, H, BH, S = 1280, 400, 140, 3
         f = DISPLAY(132, 700)
-        lines = [('Brandon Barker', (W * 0.585, H * 0.5))]
+        lines = [('Brandon Barker', (W * 0.5, H * 0.5))]
         n = st['n'][0]
     solid = np.zeros((H, W), bool)
     overlay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -115,10 +106,7 @@ def hero(mobile=False, style=None):
         solid |= text_mask(W, H, text, f, c, stroke=2 if st['edge'] else 0) > 0.5
         od.text(c, text, font=f, fill=st['fill'], anchor='mm',
                 stroke_width=2 if st['edge'] else 0, stroke_fill=st['edge'])
-    letter_h = f.getbbox('B')[3] - f.getbbox('B')[1]
     u, nu = 0.09, 0.0035
-    re = reynolds(u, letter_h, S, nu)
-    caption(overlay, f'D2Q9 lattice Boltzmann  ·  Re {re:,.0f}', (16 if mobile else 20, 14), 12 if mobile else 13)
     sc = Scene(W, H, S, solid, rake(W, H, n, 1, thick=st['thick']), [st['smoke']], u_in=u, nu=nu,
                steps_per_frame=20 if not mobile else 14, warm_flow=3000, warm_dye=5000 if not mobile else 4000,
                gain=st['gain'], seed=4 + mobile)
@@ -247,16 +235,11 @@ def cloze(W, H, S, mobile):
 
 
 HOWSE = dict(green='#203f36', cream='#f4f1e8', gold='#c79535',
-             cars=['#3f7a5f', '#6f8fd0', '#e0a93a', '#e0604a'])   # the four cars from HowseHowld's OG card
+)
 # The logo house from HowseHowld's favicon (viewBox 0 0 192 192), corners approximated.
 LOGO_HOUSE = [(42, 75), (96, 34), (150, 75), (150, 149), (147, 155), (141, 159), (51, 159), (45, 155), (42, 149)]
 LOGO_H = [(71, 71), (88, 71), (88, 91), (104, 91), (104, 71), (121, 71), (121, 126), (104, 126), (104, 105),
           (88, 105), (88, 126), (71, 126)]
-
-
-def side_car(cx, ground, k):
-    pts = [(0, -6), (0, -24), (22, -26), (38, -42), (84, -42), (104, -26), (122, -22), (122, -6)]
-    return [(cx + x * k, ground + y * k) for x, y in pts]
 
 
 def howse(W, H, S, mobile):
@@ -268,7 +251,7 @@ def howse(W, H, S, mobile):
     d = ImageDraw.Draw(overlay)
     d.rectangle([0, ground, W, H], fill=(36, 40, 50, 255))
     sy = (0.66 if mobile else 0.74) * H / (159 - 34)
-    hx = W * (0.1 if mobile else 0.22)
+    hx = W * (0.2 if mobile else 0.26)
 
     def tf(pts):
         return [(hx + (x - 42) * sy, ground - (159 - y) * sy) for x, y in pts]
@@ -279,21 +262,6 @@ def howse(W, H, S, mobile):
     d.polygon(tf(LOGO_H), fill=rgba(HOWSE['green']))
     (gx, gy), = tf([(132, 132)])
     d.ellipse([gx - 11 * sy, gy - 11 * sy, gx + 11 * sy, gy + 11 * sy], fill=rgba(gold))
-    # the driveway lineup
-    k = 0.62 if mobile else 0.9
-    x = hx + 108 * sy + (24 if mobile else 60)
-    for col in HOWSE['cars']:
-        car = side_car(x, ground, k)
-        solid |= polygon_mask(W, H, car)
-        d.polygon(car, fill=rgba(col))
-        d.polygon([(x + 40 * k, ground - 39 * k), (x + 82 * k, ground - 39 * k), (x + 98 * k, ground - 27 * k),
-                   (x + 28 * k, ground - 27 * k)], fill=(14, 22, 20, 200))
-        for wx in (26, 96):
-            c, r = x + wx * k, 11 * k
-            d.ellipse([c - r, ground - 7 * k - r, c + r, ground - 7 * k + r], fill=(12, 14, 14, 255),
-                      outline=rgba(cream), width=2)
-            solid |= disc(W, H, c, ground - 7 * k, r) > 0
-        x += 122 * k + (10 if mobile else 16)
     srcs = rake(W, H, 9 if mobile else 11, 2, y_lo=0.04, y_hi=0.96)
     sc = dict(solid=solid, sources=srcs, colors=[cream, gold], u_in=0.07, nu=0.004, walls='box', gain=1.5)
     return sc, overlay, (159 - 34) * sy
@@ -397,8 +365,7 @@ PANELS = {
     'howse': dict(
         scene=howse, title='HowseHowld',
         fields=[('type', 'Mobile PWA'), ('backend', 'Supabase'), ('lang', 'TypeScript')],
-        alt='HowseHowld. Cream and gold smoke blows past the HowseHowld house logo and four cars lined up in the '
-            'driveway.'),
+        alt='HowseHowld. Cream and gold smoke blows past the HowseHowld house logo and rolls into vortices behind it.'),
     'scanair': dict(
         scene=scanair, title='ScanAir',
         fields=[('site', 'scanair.ca'), ('app', 'path.scanair.ca'), ('based in', 'Guelph, ON')],
@@ -419,19 +386,13 @@ def panel(key, mobile=False):
         sc, overlay, length = p['scene'](W, H, S, mobile, frames, spf, warm)
     else:
         sc, overlay, length = p['scene'](W, H, S, mobile)
-    re = reynolds(sc['u_in'] if key != 'scanair' else 0.15, length, S, sc['nu'])
-    note = f'D2Q9 lattice Boltzmann  ·  Re {re:,.0f}'
     scene = Scene(W, H, S, sc.pop('solid'), sc.pop('sources'), sc.pop('colors'), steps_per_frame=spf,
                   warm_flow=3000, warm_dye=4000, frames=frames, fade=fade, **sc)
     if callable(overlay):
         draw = overlay
 
         def overlay(i, draw=draw):
-            img = draw(warm + (i + 1) * scene.steps_per_frame)
-            caption(img, note, (14, 10), 12)
-            return img
-    else:
-        caption(overlay, note, (14, 10), 12)
+            return draw(warm + (i + 1) * scene.steps_per_frame)
     bar = Image.new('RGB', (W, BH), (0, 0, 0))
     d = ImageDraw.Draw(bar)
     col = COLORS[key]

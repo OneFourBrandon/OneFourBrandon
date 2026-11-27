@@ -5,12 +5,13 @@
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.webp" />
   <source media="(max-width: 600px)" type="image/avif" srcset="assets/hero-mobile.avif" />
   <source type="image/avif" srcset="assets/hero.avif" />
-  <img src="assets/hero-still.webp" width="100%" alt="Brandon Barker, written in large letters inside a wind tunnel simulation. Fine streams of white smoke flow in from the left and roll up into vortices behind the letters. Computer Science co-op, University of Guelph. Building ScanAir. From North Bay, Ontario." />
+  <img src="assets/hero-still.webp" width="100%" alt="Brandon Barker, written in large letters inside a wind tunnel simulation. Fine streams of white smoke flow in from the left and roll up into vortices behind the letters. Computer Science co-op, University of Guelph. Building ScanAir." />
 </picture>
 
 I'm a Computer Science co-op student at the University of Guelph, from North Bay, Ontario. I spent my first two work terms on the help desk at Computing & Communications Services, the university's central IT department. Between phone calls I closed about 2,000 tickets, the most of any agent over those eight months. I also build software for [ScanAir](https://scanair.ca), a drone services and spatial software company in Guelph. My side projects usually start as a problem in my own day, like studying I'd rather avoid or a house of roommates to keep organized.
 
-[Email me](mailto:bbarke04@uoguelph.ca), or find me on [LinkedIn](https://www.linkedin.com/in/brandon-barker-108b61302/).
+<a href="mailto:bbarke04@uoguelph.ca"><img src="assets/buttons/email.svg" height="44" alt="Email me" /></a>&nbsp;
+<a href="https://www.linkedin.com/in/brandon-barker-108b61302/"><img src="assets/buttons/linkedin.svg" height="44" alt="LinkedIn" /></a>
 
 ## Projects
 
@@ -45,7 +46,7 @@ I'm a Computer Science co-op student at the University of Guelph, from North Bay
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/projects/howse-still.webp" />
     <source media="(max-width: 600px)" type="image/avif" srcset="assets/projects/howse-mobile.avif" />
     <source type="image/avif" srcset="assets/projects/howse.avif" />
-    <img src="assets/projects/howse-still.webp" width="100%" alt="HowseHowld. Cream and gold smoke blows past the HowseHowld house logo and four cars lined up in the driveway." />
+    <img src="assets/projects/howse-still.webp" width="100%" alt="HowseHowld. Cream and gold smoke blows past the HowseHowld house logo and rolls into vortices behind it." />
   </picture>
 </a>
 
@@ -81,5 +82,3 @@ I'm a Computer Science co-op student at the University of Guelph, from North Bay
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/OneFourBrandon/OneFourBrandon/output/activity-mobile.webp" />
   <img src="https://raw.githubusercontent.com/OneFourBrandon/OneFourBrandon/output/activity.webp" width="100%" alt="My GitHub contributions for the past year as a convection tank. Each week is a heater on the floor, hotter on busier weeks, sending plumes of heat up through the water; the day-by-day calendar sits underneath." />
 </picture>
-
-<sub>Every graphic is a real fluid simulation (a D2Q9 lattice Boltzmann solver with colored dye), not an illustration. Activity is my real contribution calendar, re-simulated whenever it changes.</sub>
