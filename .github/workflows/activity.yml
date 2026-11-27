@@ -1,0 +1,81 @@
+name: Simulate activity tank
+
+# Fetches the contribution calendar every hour. When it has changed, re-runs the
+# convection-tank simulation and publishes the WebPs to the `output` branch,
+# where the README picks them up via raw.githubusercontent URLs.
+on:
+  schedule:
+    - cron: "17 * * * *"     # hourly, off the top of the hour when GitHub delays scheduled jobs
+  workflow_dispatch:           # run it manually from the Actions tab
+  push:
+    branches:
+      - main
+    paths:
+      - assets/activity.py
+      - assets/fluid.py
+      - .github/workflows/activity.yml
+
+permissions:
+  contents: write              # push to the output branch
+  actions: write               # keep this schedule enabled
+
+concurrency:
+  group: activity
+  cancel-in-progress: true
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: assets/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r assets/requirements.txt
+
+      - name: Fetch contribution calendar
+        run: python assets/activity.py --fetch-only --out dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USER: ${{ github.repository_owner }}
+
+      # The simulation takes a few minutes, so only run it when the calendar changed
+      # (or the simulation code did).
+      - name: Compare with published calendar
+        id: diff
+        run: |
+          changed=true
+          if [ "${{ github.event_name }}" != "push" ] \
+             && git fetch --depth=1 origin output 2>/dev/null \
+             && git show origin/output:activity.json | cmp -s - dist/activity.json; then
+            changed=false
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          echo "Changed since last publish: $changed"
+
+      - name: Simulate
+        if: steps.diff.outputs.changed == 'true'
+        run: python assets/activity.py --data dist/activity.json --out dist
+
+      - name: Push to output branch
+        if: steps.diff.outputs.changed == 'true'
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # GitHub disables scheduled workflows after 60 days without repository
+      # activity. Re-enabling through the API resets that clock.
+      - name: Keep schedule enabled
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/activity.yml/enable"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
