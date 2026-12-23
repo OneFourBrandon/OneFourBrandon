@@ -8,7 +8,7 @@
   <img src="assets/hero-still.webp" width="100%" alt="Brandon Barker, written in large letters inside a wind tunnel simulation. Fine streams of white smoke flow in from the left and roll up into vortices behind the letters. Computer Science co-op, University of Guelph. Building ScanAir." />
 </picture>
 
-I'm a Computer Science co-op student at the University of Guelph, from North Bay, Ontario. I spent my first two work terms on the help desk at Computing & Communications Services, the university's central IT department. Between phone calls I closed about 2,000 tickets, the most of any agent over those eight months. I also build software for [ScanAir](https://scanair.ca), a drone services and spatial software company in Guelph. My side projects usually start as a problem in my own day, like studying I'd rather avoid or a house of roommates to keep organized.
+I'm a Computer Science co-op student at the University of Guelph, from North Bay, Ontario. I spent my first two work terms on the help desk at Computing & Communications Services, the university's central IT department. Between phone calls I closed thousands of tickets, the most of any agent over those eight months. I also build software for [ScanAir](https://scanair.ca), a drone services and spatial software company in Guelph. My side projects usually start as a problem in my own day, like studying I'd rather avoid or a house of roommates to keep organized.
 
 <a href="mailto:bbarke04@uoguelph.ca"><img src="assets/buttons/email.svg" height="44" alt="Email me" /></a>&nbsp;
 <a href="https://www.linkedin.com/in/brandon-barker-108b61302/"><img src="assets/buttons/linkedin.svg" height="44" alt="LinkedIn" /></a>
